@@ -5,8 +5,10 @@ BarWidget {
   id: root
   moduleName: "anavarre.lightning"
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // On a left/right bar the widget spans the bar's width and stacks along it;
+  // on a top/bottom bar it spans the bar's height.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   WidgetButton {
     id: button
